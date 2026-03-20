@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Johnstone Coatings Kenya</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{background:#f5f5f5;color:#333;}
+a{text-decoration:none;color:inherit;}
+nav{background:#fff;padding:20px 40px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 3px 10px rgba(0,0,0,0.1);}
+nav a{margin-left:25px;font-weight:bold;color:#333;font-size:1.1rem;}
+.hero{height:100vh;background:#0072bc url('images/hero.png') center/cover no-repeat;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;}
+.hero h1{font-size:4rem;margin-bottom:20px;}
+.hero p{font-size:1.8rem;margin-bottom:30px;}
+.hero .btn{padding:18px 40px;margin:0 10px;background:#ffd700;color:#0072bc;border:none;font-weight:bold;border-radius:8px;cursor:pointer;font-size:1.2rem;}
+.hero .btn:hover{background:#ffc107;}
+.section{padding:80px 20px;max-width:1400px;margin:0 auto;}
+h2{text-align:center;font-size:3rem;color:#0072bc;margin-bottom:60px;}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px;}
+.card{background:#fff;padding:30px;border-radius:15px;box-shadow:0 8px 20px rgba(0,0,0,0.15);transition:0.3s;cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center;}
+.card:hover{transform:translateY(-10px);}
+.card img{width:100%;border-radius:12px;margin-bottom:20px;}
+.color-swatch{width:70px;height:70px;border-radius:50%;cursor:pointer;border:2px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,0.3);display:flex;justify-content:center;align-items:center;font-size:12px;font-weight:bold;color:#fff;}
+#colorPreview{height:180px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:18px;margin-top:30px;background:#fff;box-shadow:0 6px 15px rgba(0,0,0,0.1);}
+input, select, textarea{width:100%;padding:15px;margin-top:12px;border-radius:8px;border:1px solid #ccc;font-size:1rem;}
+button{padding:15px;background:#0072bc;color:#fff;border:none;margin-top:20px;cursor:pointer;border-radius:8px;font-weight:bold;font-size:1rem;}
+button:hover{background:#005ea2;}
+footer{background:#333;color:#fff;text-align:center;padding:50px 20px;}
+footer a{color:#fff;margin:0 15px;font-weight:bold;}
+footer a:hover{color:#ffd700;}
+.modal{display:none;position:fixed;z-index:2000;left:0;top:0;width:100%;height:100%;overflow:auto;background:rgba(0,0,0,0.85);}
+.modal-content{background:#fff;margin:3% auto;padding:40px;border-radius:15px;max-width:1000px;position:relative;}
+.close{position:absolute;top:20px;right:25px;font-size:1.8rem;font-weight:bold;cursor:pointer;color:#333;}
+.carousel{display:flex;overflow-x:auto;gap:20px;}
+.carousel img{height:200px;border-radius:12px;}
+@media(max-width:768px){.hero h1{font-size:2.5rem;}.hero p{font-size:1.2rem;}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+<div><b>Johnstone Coatings</b></div>
+<div>
+<a href="#products">Products</a>
+<a href="#colors">Colours</a>
+<a href="#services">Services</a>
+<a href="#projects">Projects</a>
+<a href="#tools">Tools</a>
+<a href="#quote">Quote</a>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+<h1>A Stroke of Excellence</h1>
+<p>Professional coatings • Project management • Quality results</p>
+<button class="btn" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">View Products</button>
+<button class="btn" onclick="document.getElementById('quote').scrollIntoView({behavior:'smooth'})">Get a Quote</button>
+</section>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+<h2>Our Services</h2>
+<div class="grid">
+<div class="card"><h3>Interior & Exterior Painting</h3><p>Expert finishes for residential, commercial, and industrial projects. Full surface preparation, priming, and finishing included.</p></div>
+<div class="card"><h3>Site Mobilization & Project Management</h3><p>Efficient workforce coordination, timeline management, and quality supervision for every project, ensuring client satisfaction and timely delivery.</p></div>
+<div class="card"><h3>Decorative & Textured Finishes</h3><p>Elegant feature walls, textures, and accents tailored to your project. Colour consultation provided for aesthetic excellence.</p></div>
+<div class="card"><h3>Eco-friendly & Sustainable Solutions</h3><p>Low VOC paints, recyclable packaging, and environmentally responsible materials to protect both your project and the planet.</p></div>
+</div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="section" id="products">
+<h2>Our Products</h2>
+<div class="grid">
+<div class="card" onclick="openModal('Covermatt')"><img src="images/covermatt.png" alt="Covermatt"><h3>Covermatt</h3></div>
+<div class="card" onclick="openModal('VinylMatt')"><img src="images/vinylmatt.png" alt="VinylMatt"><h3>Vinyl Matt</h3></div>
+<div class="card" onclick="openModal('Silk')"><img src="images/interiorsilk.png" alt="Silk"><h3>Silk Emulsion</h3></div>
+<div class="card" onclick="openModal('Primer')"><img src="images/primer.png" alt="Primer"><h3>Undercoat / Primer</h3></div>
+<div class="card" onclick="openModal('Filler')"><img src="images/filler.png" alt="Filler"><h3>Skimming Filler</h3></div>
+<div class="card" onclick="openModal('Varnish')"><img src="images/varnish.png" alt="Varnish"><h3>Varnish</h3></div>
+<div class="card" onclick="openModal('Stain')"><img src="images/wood_stain.png" alt="Stain"><h3>Wood Stain</h3></div>
+<div class="card" onclick="openModal('WeatherShield')"><img src="images/weathershield.png" alt="WeatherShield"><h3>WeatherShield</h3></div>
+<div class="card" onclick="openModal('Textured')"><img src="images/textured.png" alt="Textured"><h3>Textured Paint</h3></div>
+<div class="card" onclick="openModal('LineMarking')"><img src="images/line_marking.png" alt="LineMarking"><h3>Line Marking</h3></div>
+<div class="card" onclick="openModal('FloorPaint')"><img src="images/floorpaint.png" alt="Floor Paint"><h3>Floor Paint</h3></div>
+<div class="card" onclick="openModal('Turpentine')"><img src="images/mineral_turpentine.png" alt="Turpentine"><h3>Mineral Turpentine</h3></div>
+<div class="card" onclick="openModal('Multi')"><img src="images/multi_surface.png" alt="Multi"><h3>Multi-Surface</h3></div>
+</div>
+</section>
+
+<!-- COLOR PALETTE -->
+<section class="section" id="colors">
+<h2>Interactive Colour Palette</h2>
+<div style="text-align:center; margin-bottom:30px;">
+<img id="colorProductImg" src="images/covermatt.png" alt="Selected Product" style="max-width:300px; border-radius:12px; margin-bottom:15px;">
+<h3 id="colorName">Select a Colour</h3>
+<p id="colorUse">Click a color swatch below to see recommended use and example.</p>
+</div>
+<div class="grid" id="colorsGrid"></div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section" id="projects">
+<h2>Projects</h2>
+<div class="carousel">
+<div class="card" onclick="openModal('Project1')"><img src="images/project1.png" alt="Project1"><h3>Living Room</h3></div>
+<div class="card" onclick="openModal('Project2')"><img src="images/project2.png" alt="Project2"><h3>Bedroom</h3></div>
+<div class="card" onclick="openModal('Project3')"><img src="images/project3.png" alt="Project3"><h3>Office Exterior</h3></div>
+<div class="card" onclick="openModal('Project4')"><img src="images/project4.png" alt="Project4"><h3>Wooden Furniture</h3></div>
+<div class="card" onclick="openModal('Project5')"><img src="images/project5.png" alt="Project5"><h3>Textured Wall</h3></div>
+<div class="card" onclick="openModal('Project6')"><img src="images/project6.png" alt="Project6"><h3>Parking Lot Lines</h3></div>
+<div class="card" onclick="openModal('Project7')"><img src="images/project7.png" alt="Project7"><h3>Wood Staining</h3></div>
+<div class="card" onclick="openModal('Project8')"><img src="images/project8.png" alt="Project8"><h3>Multi-Surface Project</h3></div>
+</div>
+</section>
+
+<!-- TOOLS & SUSTAINABILITY -->
+<section class="section" id="tools">
+<h2>Tools & Sustainability</h2>
+<div class="grid">
+<div class="card" onclick="openModal('Brushes')"><img src="images/brushes.png" alt="Brushes"><h3>Brushes</h3></div>
+<div class="card" onclick="openModal('Rollers')"><img src="images/rollers.png" alt="Rollers"><h3>Rollers</h3></div>
+<div class="card" onclick="openModal('Sprayers')"><img src="images/sprayers.png" alt="Sprayers"><h3>Sprayers</h3></div>
+<div class="card" onclick="openModal('Accessories')"><img src="images/accessories.png" alt="Accessories"><h3>Accessories</h3></div>
+<div class="card" onclick="openModal('Eco')"><img src="images/eco.png" alt="Eco-friendly"><h3>Eco-friendly Paints</h3></div>
+<div class="card" onclick="openModal('LowVOC')"><img src="images/lowvoc.png" alt="LowVOC"><h3>Low VOC Solutions</h3></div>
+<div class="card" onclick="openModal('Recycle')"><img src="images/recycle.png" alt="Recycle"><h3>Recyclable Packaging</h3></div>
+</div>
+</section>
+
+<!-- QUOTE / ESTIMATOR -->
+<section class="section" id="quote">
+<h2>Paint Estimator & Quote Request</h2>
+<input type="text" id="name" placeholder="Your Name">
+<input type="text" id="phone" placeholder="Phone Number">
+<input type="number" id="area" placeholder="Area (m²)">
+<select id="productType">
+<option value="10">Vinyl Matt (10m²/L)</option>
+<option value="10">Covermatt (10m²/L)</option>
+<option value="8">Weather Shield (8m²/L)</option>
+<option value="6">Floor Paint (6m²/L)</option>
+</select>
+<button onclick="calculate()">Calculate Paint Needed</button>
+<p id="result"></p>
+<select id="payment"><option>Mpesa</option></select>
+<button onclick="sendQuote()">Request Quote</button>
+<p id="finalMessage"></p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<p>&copy; 2026 Johnstone Coatings Kenya | A Stroke of Excellence</p>
+<div>
+<a href="#">Facebook</a>
+<a href="#">Instagram</a>
+<a href="#">TikTok</a>
+<a href="#">WhatsApp</a>
+</div>
+</footer>
+
+<!-- MODAL -->
+<div id="modal" class="modal">
+<div class="modal-content">
+<span class="close" onclick="closeModal()">&times;</span>
+<h3 id="modalTitle"></h3>
+<img id="modalImg" src="" alt="" style="width:100%; margin-bottom:20px;">
+<p id="modalDesc"></p>
+</div>
+</div>
+
+<!-- JS -->
+<script>
+const details = {
+'Covermatt':{img:'images/covermatt.png',desc:`Covermatt (20L)\n- Ultra-matte, smooth finish that hides imperfections.\n- Ideal for interior walls & ceilings.\n- Washable & durable.\n- Easy brush/roller application.`},
+'VinylMatt':{img:'images/vinylmatt.png',desc:`Interior Vinyl Emulsion\n- Soft matt finish, subtle sheen.\n- Best for living rooms & bedrooms.\n- Washable & stain resistant.`},
+'Silk':{img:'images/interiorsilk.png',desc:`Interior Silk Emulsion\n- Satin finish for elegance.\n- Living rooms, corridors, feature walls.\n- Easy cleaning & durable.`},
+'Primer':{img:'images/primer.png',desc:`Undercoat / Primer\n- Smooth base for topcoat.\n- Enhances adhesion & durability.`},
+'Filler':{img:'images/filler.png',desc:`Wall Filler\n- Smooths cracks & uneven walls.\n- Ready-to-paint surface.`},
+'Varnish':{img:'images/varnish.png',desc:`Varnish\n- Protects & enhances wood surfaces.\n- Satin/gloss finish.`},
+'Stain':{img:'images/wood_stain.png',desc:`Wood Stain\n- Rich color & wood protection.\n- Timber, doors, decks.`},
+'WeatherShield':{img:'images/weathershield.png',desc:`WeatherShield Exterior\n- Durable, weather-resistant coating.\n- Protects exterior walls.`},
+'FloorPaint':{img:'images/floorpaint.png',desc:`Floor Paint\n- Industrial flooring, high abrasion resistance.\n- Garages, patios, warehouses.`},
+'Multi':{img:'images/multi_surface.png',desc:`Premium Multi-Surface Paint\n- Wood, metal, walls.\n- Resistant & versatile.`},
+'LineMarking':{img:'images/line_marking.png',desc:`Line Marking Paint\n- Roads & parking lots.\n- Bright & durable.`},
+'Turpentine':{img:'images/mineral_turpentine.png',desc:`Mineral Turpentine\n- Paint solvent & brush cleaner.`},
+'Brushes':{img:'images/brushes.png',desc:`High-quality brushes for smooth finishes.`},
+'Rollers':{img:'images/rollers.png',desc:`Durable rollers for even coverage.`},
+'Sprayers':{img:'images/sprayers.png',desc:`Sprayers for large surfaces.`},
+'Accessories':{img:'images/accessories.png',desc:`All painting accessories.`},
+'Eco':{img:'images/eco.png',desc:`Eco-friendly, low impact paints.`},
+'LowVOC':{img:'images/lowvoc.png',desc:`Low VOC solutions for healthier air.`},
+'Recycle':{img:'images/recycle.png',desc:`Recyclable packaging.`},
+'Project1':{img:'images/project1.png',desc:`Living Room Project\n- Warm tones, smooth finish.`},
+'Project2':{img:'images/project2.png',desc:`Bedroom Project\n- Soothing colors, comfortable space.`},
+'Project3':{img:'images/project3.png',desc:`Office Exterior\n- WeatherShield applied for durability.`},
+'Project4':{img:'images/project4.png',desc:`Wooden Furniture\n- Varnish applied for shine & protection.`},
+'Project5':{img:'images/project5.png',desc:`Textured Wall\n- Decorative accent finish.`},
+'Project6':{img:'images/project6.png',desc:`Parking Lot Lines\n- High visibility & durable.`},
+'Project7':{img:'images/project7.png',desc:`Wood Staining Project\n- Rich color & protection.`},
+'Project8':{img:'images/project8.png',desc:`Multi-Surface Project\n- Versatile application on wood, metal, walls.`}
+};
+
+function openModal(key){
+document.getElementById('modal').style.display='block';
+document.getElementById('modalTitle').innerText = key;
+document.getElementById('modalImg').src = details[key].img;
+document.getElementById('modalDesc').innerText = details[key].desc;
+}
+function closeModal(){document.getElementById('modal').style.display='none';}
+window.onclick=function(event){if(event.target==document.getElementById('modal')){closeModal();}}
+
+const colors = [
+{name:"White", hex:"#ffffff", use:"Ceilings", productImg:"images/covermatt.png", modalKey:"Covermatt"},
+{name:"Beige", hex:"#f5f5dc", use:"Interior Walls", productImg:"images/covermatt.png", modalKey:"Covermatt"},
+{name:"Ivory", hex:"#fffff0", use:"Interior Walls", productImg:"images/interiorsilk.png", modalKey:"Silk"},
+{name:"Golden", hex:"#ffd700", use:"Accent Walls", productImg:"images/covermatt.png", modalKey:"Covermatt"},
+{name:"Blue", hex:"#0072bc", use:"Exterior Walls", productImg:"images/weathershield.png", modalKey:"WeatherShield"},
+{name:"Red", hex:"#ff0000", use:"Accent Walls", productImg:"images/multi_surface.png", modalKey:"Multi"},
+{name:"Green", hex:"#008000", use:"Outdoor Furniture", productImg:"images/wood_stain.png", modalKey:"Stain"},
+{name:"Black", hex:"#000000", use:"Modern Finishes", productImg:"images/multi_surface.png", modalKey:"Multi"},
+{name:"Grey", hex:"#808080", use:"Industrial Areas", productImg:"images/floorpaint.png", modalKey:"FloorPaint"}
+];
+
+const colorsGrid = document.getElementById('colorsGrid');
+colors.forEach(c=>{
+let box=document.createElement('div');
+box.className='color-swatch';
+box.style.background=c.hex;
+box.innerText=c.name;
+box.onclick=()=>pickColor(c);
+colorsGrid.appendChild(box);
+});
+
+function pickColor(color){
+document.getElementById('colorProductImg').src=color.productImg;
+document.getElementById('colorName').innerText=color.name;
+document.getElementById('colorUse').innerText="Recommended use: "+color.use;
+openModal(color.modalKey);
+}
+
+function calculate(){
+let area=document.getElementById('area').value;
+let rate=document.getElementById('productType').value;
+let litres=area/rate;
+document.getElementById('result').innerText="Estimated paint needed: "+litres.toFixed(1)+" L";
+}
+
+function sendQuote(){
+document.getElementById('finalMessage').innerText="Quote request sent! Our team will contact you on Mpesa for payment.";
+}
+</script>
+
+</body>
+</html>
